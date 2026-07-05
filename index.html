@@ -111,6 +111,115 @@ h1,h2,h3,.jua{font-family:'Jua',sans-serif;font-weight:400}
 .fall{position:fixed;top:-16vh;z-index:60;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(130vh) rotate(360deg)}}
 
+/* ---------- sidebar & lang ---------- */
+#menuBtn,#langBtn{position:fixed;top:16px;z-index:780;height:50px;border:none;background:#fff;color:var(--ink);
+  font-family:'Jua';box-shadow:0 4px 0 rgba(0,0,0,.15);cursor:none;transition:.2s;border-radius:16px}
+#menuBtn{left:16px;width:50px;font-size:21px}
+#langBtn{right:16px;padding:0 18px;font-size:15px}
+#menuBtn:hover,#langBtn:hover{transform:translateY(-2px) rotate(-2deg)}
+#sideDim{position:fixed;inset:0;z-index:840;background:rgba(70,35,20,.35);opacity:0;visibility:hidden;transition:.3s}
+#sideDim.on{opacity:1;visibility:visible}
+#sidebar{position:fixed;top:0;bottom:0;left:-320px;width:290px;z-index:850;background:#fff8f0;
+  padding:22px 16px;box-shadow:6px 0 30px rgba(120,50,20,.18);transition:left .35s cubic-bezier(.3,1.1,.5,1);
+  display:flex;flex-direction:column;overflow-y:auto}
+#sidebar.open{left:0}
+#sidebar .slogo{font-family:'Poppins',sans-serif;font-weight:700;font-size:21px;color:var(--coral);padding:6px 12px 2px}
+#sidebar .ssub{font-family:'Jua';font-size:12px;opacity:.5;padding:0 12px 16px}
+.sitem{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:14px;font-family:'Jua';
+  font-size:16px;color:var(--ink);transition:.15s;cursor:none}
+.sitem:hover{background:#ffe3d0;transform:translateX(5px)}
+.sitem img{width:36px;height:36px;object-fit:contain}
+.sitem img.rnd{border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.sitem .emo{width:36px;text-align:center;font-size:22px}
+#sidebar .scredit{margin-top:auto;font-family:'Jua';font-size:11px;opacity:.4;padding:16px 12px 4px}
+#prodMascot{width:13vh;height:13vh;object-fit:cover;border-radius:50%;border:6px solid #fff;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+
+/* ---------- story mode ---------- */
+#story{position:fixed;inset:0;z-index:300;overflow:hidden;display:none}
+#story.on{display:block}
+#sworld{position:absolute;top:0;bottom:0;left:0;width:8600px;will-change:transform;
+  background:linear-gradient(90deg,#fcae87 0,#fcae87 650px,#4a3a33 1150px,#4a3a33 1650px,
+    #bfe3f7 2200px,#cfe9c9 2850px,#ececec 3350px,#ececec 4050px,#fbd7e2 4550px,#fbd7e2 5250px,
+    #cde9e6 5750px,#cde9e6 6450px,#fdf0d8 6950px,#fdf0d8 7650px,#fa8f6e 8150px,#fa8f6e 8600px)}
+.sground{position:absolute;left:0;right:0;bottom:0;height:16vh;
+  background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(120,80,40,.08));
+  border-top:3px dashed rgba(255,255,255,.8)}
+.sst{position:absolute;bottom:16vh;translate:-50% 0}
+.sst .house{position:relative;width:23vh;filter:drop-shadow(0 10px 16px rgba(90,40,20,.22))}
+.sst .roof{width:114%;margin-left:-7%;height:8vh;background:var(--hr);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.sst .hbody{width:100%;height:12.5vh;background:var(--hc);border-radius:0 0 14px 14px;position:relative;
+  box-shadow:inset 0 -1.4vh 0 rgba(0,0,0,.07)}
+.sst .hdoorway{position:absolute;left:50%;translate:-50% 0;bottom:0;width:6.5vh;height:9vh;
+  background:#33261d;border-radius:8vh 8vh 0 0}
+.sst .hdoor{position:absolute;inset:0;background:#8a5f3e;border-radius:8vh 8vh 0 0;
+  border:3px solid rgba(0,0,0,.14);transform-origin:left center;
+  transition:transform .5s cubic-bezier(.34,1.2,.64,1)}
+.sst .hdoor::after{content:'';position:absolute;right:7px;top:52%;width:6px;height:6px;border-radius:50%;background:#ffd9a0}
+.sst.near .hdoor{transform:perspective(420px) rotateY(-74deg)}
+.sst .hwin{position:absolute;left:2vh;top:2.2vh;width:4.2vh;height:4.2vh;border-radius:50%;
+  background:#fff3cf;border:.55vh solid rgba(0,0,0,.14);transition:.35s}
+.sst.near .hwin{box-shadow:0 0 22px 7px rgba(255,233,150,.9);background:#fff9e2}
+.sst .chr{position:absolute;right:-8.5vh;bottom:0;height:16vh;display:block;
+  filter:drop-shadow(0 8px 14px rgba(90,40,20,.28));cursor:none;
+  transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+.sst.near .chr{transform:scale(1.1)}
+.sst .chr.rnd{height:12vh;width:12vh;object-fit:cover;border-radius:50%;border:6px solid #fff}
+.sst .chr.spin{animation:spin 8s linear infinite}
+.sst .sign{position:absolute;left:50%;transform:translateX(-50%);bottom:-8vh;background:#a97c50;
+  color:#fff8f0;font-family:'Jua';font-size:13px;padding:6px 14px;border-radius:10px;white-space:nowrap;
+  box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.sbub2{position:absolute;left:50%;bottom:calc(100% + 16px);transform:translateX(-50%) scale(.6);opacity:0;
+  transition:.25s cubic-bezier(.34,1.56,.64,1);background:#fff;border:2.5px solid var(--ink);border-radius:16px;
+  padding:10px 16px;font-family:'Jua';font-size:14.5px;color:var(--ink);white-space:pre-line;text-align:center;
+  width:max-content;max-width:300px}
+.sbub2::after{content:'';position:absolute;left:50%;bottom:-9px;margin-left:-6px;width:12px;height:12px;
+  background:#fff;border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(45deg)}
+.sbub2 .go{display:block;margin-top:6px;font-size:12.5px;color:#d85a30}
+.sst.near .sbub2{opacity:1;transform:translateX(-50%) scale(1)}
+#player{position:absolute;bottom:16vh;left:300px;height:21vh;z-index:5;pointer-events:none;translate:-50% 0}
+#player img{height:100%;filter:drop-shadow(0 8px 14px rgba(120,50,20,.3));transform-origin:50% 92%}
+#player.walk img{animation:pwalk .42s linear infinite}
+@keyframes pwalk{0%{rotate:-6deg;translate:0 0}25%{rotate:0deg;translate:0 -9px}50%{rotate:6deg;translate:0 0}
+  75%{rotate:0deg;translate:0 -9px}100%{rotate:-6deg;translate:0 0}}
+#stamps{position:fixed;top:80px;right:16px;z-index:760;display:none;gap:6px;background:rgba(255,255,255,.88);
+  padding:8px 10px;border-radius:999px;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+#stamps.on{display:flex}
+#stamps span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:16px;
+  background:#eee;filter:grayscale(1);opacity:.45;transition:.3s}
+#stamps span.got{filter:none;opacity:1;background:#fff3d6;transform:scale(1.1)}
+#tline{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:750;width:min(640px,64vw);
+  display:none;background:rgba(255,255,255,.92);border-radius:22px;padding:14px 26px 34px;
+  box-shadow:0 3px 0 rgba(0,0,0,.12)}
+#tline.on{display:block}
+#tline .tk{position:relative;height:6px;border-radius:3px;background:#eee2d5}
+#tline .tfill{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--coral);width:0}
+#tline .tdot{position:absolute;top:50%;translate:-50% -50%;width:14px;height:14px;border-radius:50%;
+  background:#fff;border:3px solid #d8c8b8;cursor:none;transition:.25s}
+#tline .tdot:hover{transform:scale(1.4)}
+#tline .tdot.got{border-color:var(--coral);background:#ffd9c4}
+#tline .tdot.here{border-color:var(--coral);background:var(--coral)}
+#tline .tyr{position:absolute;top:12px;translate:-50% 0;font-family:'Jua';font-size:9.5px;line-height:1.3;
+  color:#a08b7a;white-space:nowrap;text-align:center}
+#tline .tyr b{color:#6b584a;font-weight:400}
+#tline .tmark{position:absolute;top:-21px;translate:-50% 0;font-size:15px;left:0;transition:none;pointer-events:none}
+#shint{position:fixed;top:76px;left:50%;transform:translateX(-50%);z-index:750;font-family:'Jua';
+  background:rgba(255,255,255,.92);padding:9px 18px;border-radius:999px;font-size:14px;
+  box-shadow:0 3px 0 rgba(0,0,0,.12);display:none}
+#shint.on{display:block}
+.sbtn{position:fixed;bottom:22px;z-index:750;width:62px;height:62px;border-radius:50%;border:none;background:#fff;
+  font-size:22px;box-shadow:0 4px 0 rgba(0,0,0,.18);cursor:none;display:none;user-select:none;touch-action:none}
+.sbtn.on{display:block}
+.sbtn:active{transform:translateY(3px)}
+#btnL{left:22px}#btnR{left:96px}
+#actBtn{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);z-index:750;display:none;border:none;
+  background:#3a3230;color:#fff;font-family:'Jua';font-size:16px;padding:13px 28px;border-radius:999px;
+  box-shadow:0 4px 0 rgba(0,0,0,.3);cursor:none}
+#actBtn.on{display:block;animation:blink 1.6s ease infinite}
+.parader{position:fixed;bottom:4vh;left:0;z-index:755;height:15vh;pointer-events:none;
+  animation:parade 7s linear forwards}
+@keyframes parade{from{transform:translateX(108vw)}to{transform:translateX(-30vw)}}
+#story .tree,#story .bush{display:block}
+
 /* ---------- warp transition ---------- */
 #warp{position:fixed;z-index:500;width:10px;height:10px;border-radius:50%;pointer-events:none;
   transform:translate(-50%,-50%) scale(0);opacity:0}
@@ -119,10 +228,11 @@ h1,h2,h3,.jua{font-family:'Jua',sans-serif;font-weight:400}
 
 /* ---------- rooms ---------- */
 .room{position:fixed;inset:0;z-index:400;overflow-y:auto;overflow-x:hidden;display:none;
-  padding:0 0 8vh;scrollbar-width:thin}
+  padding:0 0 8vh;scrollbar-width:none}
+.room::-webkit-scrollbar{display:none}
 .room.active{display:block;animation:roomin .5s ease}
 @keyframes roomin{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
-.rhead{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:14px;padding:18px 26px;backdrop-filter:blur(6px)}
+.rhead{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:14px;padding:18px 26px 18px 82px;backdrop-filter:blur(6px)}
 .back{font-family:'Jua';font-size:15px;border:none;background:#fff;color:var(--ink);border-radius:999px;
   padding:9px 18px;cursor:none;box-shadow:0 3px 0 rgba(0,0,0,.15);transition:.2s}
 .back:hover{transform:translateY(-2px)}
@@ -132,7 +242,8 @@ h1,h2,h3,.jua{font-family:'Jua',sans-serif;font-weight:400}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
 .chip{font-family:'Jua';font-size:13px;background:rgba(255,255,255,.85);border-radius:999px;padding:6px 13px;box-shadow:0 2px 0 rgba(0,0,0,.08)}
 .desc{max-width:640px;line-height:1.85;font-size:15.5px;margin-top:6px}
-.gal{display:flex;gap:16px;overflow-x:auto;padding:26px 4px 18px;scroll-snap-type:x mandatory}
+.gal{display:flex;gap:16px;overflow-x:auto;padding:26px 4px 18px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
 .gal img{height:38vh;min-height:230px;border-radius:16px;scroll-snap-align:start;cursor:none;
   box-shadow:0 10px 24px rgba(0,0,0,.18);transition:transform .25s}
 .gal img:hover{transform:translateY(-6px) rotate(-.6deg)}
@@ -157,7 +268,7 @@ h1,h2,h3,.jua{font-family:'Jua',sans-serif;font-weight:400}
 #room-sneak .chip{background:rgba(255,217,196,.14);color:#ffd9c4}
 #room-sneak .desc{color:#f4cdb8}
 #room-fun{background:
-  radial-gradient(circle,#111 1.6px,transparent 1.7px) 0 0/22px 22px,#f4f4f4;color:#111}
+  radial-gradient(circle,rgba(17,17,17,.1) 1.5px,transparent 1.6px) 0 0/24px 24px,#f8f8f8;color:#111}
 #room-fun .rhead{background:rgba(244,244,244,.8)}
 #room-fun h2{letter-spacing:-1px}
 #room-about{background:linear-gradient(160deg,#fa8f6e,#fcae87 55%,#ffd0ae);color:#fff}
@@ -253,6 +364,25 @@ h1,h2,h3,.jua{font-family:'Jua',sans-serif;font-weight:400}
   </g></svg>
 </div>
 
+<!-- sidebar & lang -->
+<button id="menuBtn">☰</button>
+<button id="langBtn">English</button>
+<div id="sideDim"></div>
+<div id="sidebar">
+  <div class="slogo">Young Ju Ahn</div>
+  <div class="ssub" data-ko="캐릭터 IP 디자이너의 작은 마을" data-en="A little village of a character IP designer">캐릭터 IP 디자이너의 작은 마을</div>
+  <a class="sitem" data-nav="story"><span class="emo">🚶‍♀️</span><span data-ko="스토리 모드 (여행)" data-en="Story Mode (Journey)">스토리 모드 (여행)</span></a>
+  <a class="sitem" data-nav="home"><span class="emo">🏡</span><span data-ko="자유 모드 (마을)" data-en="Free Mode (Village)">자유 모드 (마을)</span></a>
+  <a class="sitem" data-nav="petty"><img src="assets/petty_group.png"><span data-ko="우주먼지 시부야 팝업" data-en="Petty Dust Pop-up">우주먼지 시부야 팝업</span></a>
+  <a class="sitem" data-nav="king"><img src="assets/king_stand.png"><span data-ko="킹율 캐릭터 브랜딩" data-en="KINGYUL Branding">킹율 캐릭터 브랜딩</span></a>
+  <a class="sitem" data-nav="product"><img class="rnd" src="assets/product1.jpg"><span data-ko="제품 아카이브" data-en="Product Archive">제품 아카이브</span></a>
+  <a class="sitem" data-nav="peko"><img src="assets/peko_front.png"><span data-ko="피코 · KOICA" data-en="PeKO · KOICA">피코 · KOICA</span></a>
+  <a class="sitem" data-nav="sneak"><img src="assets/girl_front.png"><span data-ko="스니킨 애니메이션 MV" data-en="Sneakin' Animated MV">스니킨 애니메이션 MV</span></a>
+  <a class="sitem" data-nav="fun"><img src="assets/cd_disc.png"><span data-ko="JUST FUN! 앨범" data-en="JUST FUN! Album">JUST FUN! 앨범</span></a>
+  <a class="sitem" data-nav="about"><img src="assets/doll.png"><span data-ko="소개 & 연락처" data-en="About & Contact">소개 & 연락처</span></a>
+  <div class="scredit">ⓒ 2026 Young Ju Ahn</div>
+</div>
+
 <!-- hub -->
 <div id="hub">
   <div class="sun p" data-depth="4"></div>
@@ -341,6 +471,20 @@ h1,h2,h3,.jua{font-family:'Jua',sans-serif;font-weight:400}
   </div>
 </div>
 
+<!-- story mode -->
+<div id="story">
+  <div id="sworld">
+    <div class="sground"></div>
+    <div id="player"><img src="assets/doll.png" alt="영주"></div>
+  </div>
+</div>
+<div id="tline"><div class="tk"><div class="tfill"></div><div class="tmark">✏️</div></div></div>
+<div id="stamps"></div>
+<div id="shint" data-ko="← → 방향키로 길을 따라 걸어보세요!" data-en="Walk along the road with ← → keys!">← → 방향키로 길을 따라 걸어보세요!</div>
+<button class="sbtn" id="btnL">◀</button>
+<button class="sbtn" id="btnR">▶</button>
+<button id="actBtn">구경하기</button>
+
 <div id="warp"></div>
 
 <!-- rooms -->
@@ -389,6 +533,7 @@ h1,h2,h3,.jua{font-family:'Jua',sans-serif;font-weight:400}
     </div>
     <div class="hint">이미지를 클릭하면 크게 볼 수 있어요</div>
   </div>
+  <img class="mascot" id="prodMascot" src="assets/product1.jpg" alt="">
 </div>
 
 <div class="room" id="room-peko">
@@ -416,7 +561,8 @@ h1,h2,h3,.jua{font-family:'Jua',sans-serif;font-weight:400}
     <div class="chips"><span class="chip">개인 작업</span><span class="chip">2022.04 – 2023.01</span><span class="chip">기여도 100%</span><span class="chip">Ai · Ps · AE · Pr</span></div>
     <p class="desc">인디 뮤지션 임금비의 노래를 바탕으로 만든 뮤직비디오 애니메이션이에요. 2023년 4월 <b>SBS &lt;애니갤러리&gt;</b>에 방영되었어요. 감성적인 소녀와 '사랑'이라는 기계심장을 가진 소년 — 소년의 마음은 컴퓨터 회로를 활용해 이로지컬하게 설계했고, 무채색이던 소년의 세계가 소녀를 만나 색을 찾아가요.</p>
     <div class="gal">
-      <img src="assets/sneak1.jpg" alt=""><img src="assets/sneak2.jpg" alt=""><img src="assets/sneak3.jpg" alt=""><img src="assets/sneak4.jpg" alt="">
+      <img src="assets/sneak1.jpg" alt=""><img src="assets/sneak2.jpg" alt=""><img src="assets/sneak3.jpg" alt="">
+      <img src="assets/sneak4.jpg" alt=""><img src="assets/sneak5.jpg" alt=""><img src="assets/sneak6.jpg" alt="">
     </div>
     <div class="hint">이미지를 클릭하면 크게 볼 수 있어요</div>
   </div>
@@ -432,7 +578,6 @@ h1,h2,h3,.jua{font-family:'Jua',sans-serif;font-weight:400}
     <p class="desc">Balming Tiger의 앨범 <b>'JUST FUN!'</b>을 리디자인했어요. 세 친구가 친구의 자취방에 들어닥쳐 함께 신나게 노는 컨셉 — 손그림 드로잉과 흑백의 그래픽으로 자유분방한 에너지를 담았어요.</p>
     <div class="gal">
       <img src="assets/fun1.jpg" alt=""><img src="assets/fun2.jpg" alt=""><img src="assets/fun3.jpg" alt="">
-      <img src="assets/fun4.jpg" alt=""><img src="assets/fun5.jpg" alt="">
     </div>
     <div class="hint">이미지를 클릭하면 크게 볼 수 있어요</div>
   </div>
@@ -511,7 +656,7 @@ addEventListener('click', e => {
 });
 
 /* ---------- intro ---------- */
-$('#intro').addEventListener('click', () => { ac(); sndYay(); $('#intro').classList.add('hide'); });
+$('#intro').addEventListener('click', () => { ac(); sndYay(); $('#intro').classList.add('hide'); setMode('story'); });
 
 /* ---------- parallax ---------- */
 const layers = $$('.p');
@@ -536,6 +681,7 @@ function openRoom(name, x, y){
   w.classList.remove('out'); void w.offsetWidth;
   w.classList.add('go');
   setTimeout(() => {
+    $$('.room').forEach(r => r.classList.remove('active'));
     $('#room-'+name).classList.add('active');
     $('#room-'+name).scrollTop = 0;
     currentRoom = name;
@@ -612,11 +758,12 @@ $$('.back').forEach(b => b.addEventListener('click', () => {
   sndPop();
   $$('.room').forEach(r => r.classList.remove('active'));
   currentRoom = null;
+  storyReturn();
 }));
 addEventListener('keydown', e => {
   if(e.key === 'Escape'){
     if($('#lb').classList.contains('on')) $('#lb').classList.remove('on');
-    else if(currentRoom){ $$('.room').forEach(r=>r.classList.remove('active')); currentRoom=null; }
+    else if(currentRoom){ $$('.room').forEach(r=>r.classList.remove('active')); currentRoom=null; storyReturn(); }
   }
 });
 
@@ -633,7 +780,9 @@ $('#kingMascot').addEventListener('click', e => {
   kingLen = kingLen >= 2.6 ? 1 : kingLen + 0.35;
   const m = $('#kingMascot');
   m.style.transform = `scaleX(${kingLen})`;
-  bubbleAt(e.clientX, e.clientY - 60, kingLen <= 1 ? '적당히 길다!' : '길' + '━'.repeat(Math.round(kingLen*2)) + '다!!');
+  bubbleAt(e.clientX, e.clientY - 60, LANG === 'en'
+    ? (kingLen <= 1 ? 'Just right!' : 'Lo' + 'o'.repeat(Math.round(kingLen*3)) + 'ng!!')
+    : (kingLen <= 1 ? '적당히 길다!' : '길' + '━'.repeat(Math.round(kingLen*2)) + '다!!'));
 });
 
 /* ---------- easter egg: peko confetti + emotion cycle ---------- */
@@ -701,9 +850,332 @@ function bubbleAt(x, y, text){
   document.body.appendChild(b); setTimeout(()=>{ b.style.opacity = 0; setTimeout(()=>b.remove(), 300); }, 900);
 }
 
-/* ---------- hub mascots hover sounds ---------- */
+/* ---------- hub mascots hover sounds (all characters) ---------- */
 $('#oKing').addEventListener('mouseenter', sndBark);
 $('#oPeko').addEventListener('mouseenter', () => tone(660,.08,'sine',.08));
+$('#oPetty').addEventListener('mouseenter', () => { tone(988,.07,'sine',.07); tone(1319,.1,'sine',.06,.06); });
+$('#oCd').addEventListener('mouseenter', () => { tone(330,.07,'square',.06); tone(392,.09,'square',.06,.08); });
+$('#oSneak').addEventListener('mouseenter', () => { tone(220,.09,'sine',.08); tone(180,.12,'sine',.07,.12); });
+$('#oDoll').addEventListener('mouseenter', () => { tone(660,.07,'sine',.07); tone(880,.1,'sine',.06,.07); });
+$('#oProd').addEventListener('mouseenter', () => tone(520,.07,'triangle',.07));
+
+/* ---------- generic emoji burst ---------- */
+function burst(x, y, chars, n=6){
+  for(let i=0;i<n;i++){
+    const h = document.createElement('div'); h.className = 'heart';
+    h.textContent = chars[i%chars.length];
+    h.style.left = (x + (Math.random()*90-45)) + 'px';
+    h.style.top  = (y + (Math.random()*24-12)) + 'px';
+    h.style.animationDelay = (i*0.06)+'s';
+    document.body.appendChild(h); setTimeout(()=>h.remove(), 1500);
+  }
+}
+
+/* ---------- room click effects ---------- */
+$('#pettyMascot').addEventListener('click', e => {
+  tone(784,.08,'sine',.1); tone(988,.1,'sine',.09,.07); tone(1175,.14,'sine',.08,.14);
+  burst(e.clientX, e.clientY, ['🍓','🧁','🍮','💗','☕']);
+  bubbleAt(e.clientX - 40, e.clientY - 80, 'おかえりなさいませ〜!');
+});
+let prodIdx = 1;
+$('#prodMascot').addEventListener('click', e => {
+  sndPop();
+  prodIdx = prodIdx % 5 + 1;
+  $('#prodMascot').src = 'assets/product' + prodIdx + '.jpg';
+  $('#prodMascot').animate([{transform:'scale(1) rotate(0)'},{transform:'scale(.8) rotate(-12deg)'},{transform:'scale(1.1)'},{transform:'scale(1)'}],{duration:360});
+  burst(e.clientX, e.clientY, ['✨','🛍️','🎁'], 4);
+});
+let sneakGirl = true;
+$('#sneakMascot').addEventListener('click', e => {
+  tone(196,.1,'square',.09); tone(262,.12,'triangle',.08,.1);
+  sneakGirl = !sneakGirl;
+  $('#sneakMascot').src = sneakGirl ? 'assets/girl_side.png' : 'assets/boy_front.png';
+  burst(e.clientX, e.clientY, ['🧡','⚙️','💗','🔌'], 5);
+});
+$('#funMascot').addEventListener('click', e => {
+  [392,523,659,784,1047].forEach((f,i)=>tone(f,.1,'square',.09,i*.06));
+  const m = $('#funMascot');
+  m.style.animationDuration = '0.9s';
+  setTimeout(()=>{ m.style.animationDuration = '7s'; }, 1600);
+  burst(e.clientX, e.clientY, ['♪','♫','🎵','!'], 6);
+});
+
+/* ---------- sidebar ---------- */
+const sb = $('#sidebar'), dim = $('#sideDim');
+function sbToggle(open){ sb.classList.toggle('open', open); dim.classList.toggle('on', open); }
+$('#menuBtn').addEventListener('click', () => { sndPop(); sbToggle(!sb.classList.contains('open')); });
+dim.addEventListener('click', () => sbToggle(false));
+$$('.sitem').forEach(it => it.addEventListener('click', () => {
+  sndPop(); sbToggle(false);
+  const nav = it.dataset.nav;
+  if (nav === 'home' || nav === 'story'){
+    $$('.room').forEach(r=>r.classList.remove('active')); currentRoom = null;
+    setMode(nav === 'story' ? 'story' : 'free');
+  }
+  else if (nav !== currentRoom) openRoom(nav, 40, innerHeight/2);
+}));
+
+/* ---------- language toggle ---------- */
+let LANG = 'ko';
+const T = {
+  '#hubTitle p': [
+    '캐릭터 IP 디자이너 안영주의 포트폴리오 월드<br><span class="blink">▼ 친구들을 클릭해서 각 세계로 들어가 보세요!</span>',
+    'The portfolio world of character IP designer Young Ju Ahn<br><span class="blink">▼ Click a friend to enter their world!</span>'],
+  '#intro .cvhint': ['▼ 클릭해서 입장하기','▼ Click to enter'],
+  '#oPetty .tag': ['우주먼지 시부야 팝업','Petty Dust Shibuya Pop-up'],
+  '#oKing .tag': ['킹율 캐릭터 브랜딩','KINGYUL Character Branding'],
+  '#oPeko .tag': ['PeKO · KOICA IP 브랜딩','PeKO · KOICA IP Branding'],
+  '#oCd .tag': ['Balming Tiger 앨범 리디자인','Balming Tiger Album Redesign'],
+  '#oProd .tag': ['Product Archive','Product Archive'],
+  '#oKing .bub': ['길…길다!','So… so long!'],
+  '#oPeko .bub': ['안녕! 나는 피코야 ✿',"Hi! I'm PeKO ✿"],
+  '#oDoll .bub': ['안녕하세요, 안영주입니다!',"Hello, I'm Young Ju!"],
+  '#oProd .bub': ['굿즈 구경할래?','Wanna see some goods?'],
+  '#oSneak .bub': ['두근두근…','Ba-dum, ba-dum…'],
+  '#room-petty .sub': ['우주먼지 일본 시부야 팝업','Petty Dust pop-up in Shibuya, Japan'],
+  '#room-petty .desc': [
+    '우주먼지는 <b>걱정을 먹어주는 세계관</b>을 가진 13만 팔로워의 캐릭터 IP예요. 일본 Z세대 사이에서 인기 있는 메이드 콘셉트를 우주먼지 IP에 맞게 재해석해 시부야 팝업의 비주얼 방향성을 리드했어요. 메인 키비주얼과 공간 비주얼 기획, 봉제류를 포함한 MD 상품 개발, 제품 촬영 디렉팅, SNS 콘텐츠 제작까지 팝업 전반의 경험을 설계했답니다.',
+    'Petty Dust is a character IP with 130k followers, built on a world where it <b>eats away your worries</b>. I reinterpreted the maid-café concept — beloved by Japan\'s Gen Z — to fit the IP and led the visual direction of the Shibuya pop-up: key visuals, spatial design, MD products including plushies, photo directing, and SNS content.'],
+  '#room-king h2': ['킹율 캐릭터 브랜딩','KINGYUL Character Branding'],
+  '#room-king .desc': [
+    '40만 강아지 유튜버 <b>킹율</b>의 콘텐츠 정체성을 반영한 캐릭터를 개발하고, 일관된 활용을 위한 스타일 가이드북을 제작했어요. 캐릭터를 활용한 굿즈를 기획·디자인하며 IP 확장 기반을 마련했답니다. <span class="jua">(저를 클릭해 보세요… 길어져요!)</span>',
+    'Developed a character reflecting the identity of <b>KINGYUL</b>, a dog YouTuber with 400k subscribers, and produced a style guidebook for consistent use. Planned and designed merch to lay the groundwork for IP expansion. <span class="jua">(Click me… I stretch!)</span>'],
+  '#room-product .sub': ['이너부스 제품 아카이브','INNERBUS Product Archive'],
+  '#room-product .desc': [
+    '캐릭터 IP를 일상의 물건으로 옮기는 작업들이에요. 컵, 오마모리, 스티커, 여권지갑, 북마크까지 — 캐릭터가 생활 속에서 오래 사랑받을 수 있는 굿즈를 기획하고 디자인했어요.',
+    'Works that bring character IPs into everyday objects — cups, omamori charms, stickers, passport wallets and bookmarks. Goods designed so characters stay loved in daily life.'],
+  '#room-peko h2': ['PeKO — KOICA 캐릭터 IP 브랜딩','PeKO — KOICA Character IP Branding'],
+  '#room-peko .sub': ["한국국제협력단 마스코트 '피코'","KOICA's official mascot 'PeKO'"],
+  '#room-peko .desc': [
+    '한국국제협력단의 마스코트 <b>피코</b>가 공공기관의 기존 이미지를 탈피해 다양한 매체에서 활용될 수 있도록 브랜딩을 진행했어요. 캐릭터에 스토리를 부여하고 희로애락이 담긴 표정과 그래픽 콘텐츠를 기획했죠. 피코는 지금 <b>전 세계 27개국</b>에서 활약하며 브랜드 인지도 향상에 기여하고 있어요. <span class="jua">(피코를 클릭하면 축하해 줘요!)</span>',
+    'Branded <b>PeKO</b>, KOICA\'s mascot, to break away from the stiff public-institution image and thrive across media. Gave the character a story and designed expressive emotions and graphic content. PeKO is now active in <b>27 countries</b> worldwide. <span class="jua">(Click PeKO for a celebration!)</span>'],
+  '#room-sneak .sub': ['애니메이션 MV · SBS 애니갤러리 방영','Animated MV · Aired on SBS Ani-Gallery'],
+  '#room-sneak .desc': [
+    '인디 뮤지션 임금비의 노래를 바탕으로 만든 뮤직비디오 애니메이션이에요. 2023년 4월 <b>SBS &lt;애니갤러리&gt;</b>에 방영되었어요. 감성적인 소녀와 \'사랑\'이라는 기계심장을 가진 소년 — 소년의 마음은 컴퓨터 회로를 활용해 이로지컬하게 설계했고, 무채색이던 소년의 세계가 소녀를 만나 색을 찾아가요.',
+    'An animated music video based on a song by indie musician Lim Geum-bi, aired on <b>SBS Ani-Gallery</b> in April 2023. A sensitive girl and a boy with a mechanical heart called \'love\' — his mind built from computer circuits, his monochrome world slowly finding color as he meets her.'],
+  '#room-fun .sub': ['Balming Tiger 앨범 리디자인','Balming Tiger Album Redesign'],
+  '#room-fun .desc': [
+    'Balming Tiger의 앨범 <b>\'JUST FUN!\'</b>을 리디자인했어요. 세 친구가 친구의 자취방에 들어닥쳐 함께 신나게 노는 컨셉 — 손그림 드로잉과 흑백의 그래픽으로 자유분방한 에너지를 담았어요.',
+    'A redesign of Balming Tiger\'s album <b>\'JUST FUN!\'</b> — three friends barge into a friend\'s tiny apartment and just have fun. Hand-drawn lines and black-and-white graphics capture that free-spirited energy.'],
+  '#room-about .sub': ['캐릭터 IP 디자이너 · 1999.09.03','Character IP Designer · b. 1999.09.03'],
+  '#room-about .desc': [
+    '캐릭터에 스토리와 온도를 불어넣는 디자이너예요. 캐릭터 IP 브랜딩부터 팝업 기획, 굿즈 개발, 애니메이션까지 — 캐릭터가 사람들의 일상에 스며드는 모든 순간을 만듭니다. <span class="jua">(인형을 클릭하면 하트가 나와요 ♥)</span>',
+    'A designer who breathes story and warmth into characters. From IP branding to pop-ups, merch and animation — I create every moment where characters melt into people\'s everyday lives. <span class="jua">(Click the doll for hearts ♥)</span>']
+};
+const BACK = ['← 월드로 돌아가기','← Back to the world'];
+const HINT = ['이미지를 클릭하면 크게 볼 수 있어요 · 옆으로 스크롤!','Click an image to view it large · scroll sideways!'];
+const CHIP_EN = { '이너부스':'INNERBUS', '비주얼 리드':'Visual Lead', '기여도 100%':'100% Contribution',
+  '개인 작업':'Personal Work', '한국국제협력단':'KOICA', '제품 디자인':'Product Design' };
+const CHIP_KO = Object.fromEntries(Object.entries(CHIP_EN).map(([k,v])=>[v,k]));
+const TL = [
+  ['<b>2025.07 – 현재</b> · 이너부스 캐릭터 IP 디자이너','<b>2025.07 – Present</b> · Character IP Designer, INNERBUS'],
+  ['<b>2024.09 – 2025.02</b> · 한국국제협력단 홍보실 콘텐츠 디자인 인턴','<b>2024.09 – 2025.02</b> · Content Design Intern, KOICA PR Office'],
+  ['<b>2023.04</b> · 개인 졸업작품 SBS 〈애니갤러리〉 상영','<b>2023.04</b> · Graduation film aired on SBS “Ani-Gallery”'],
+  ['<b>2021.11</b> · COEX 옥외광고 \'COEX FANTASIA\' 2D 애니메이터','<b>2021.11</b> · 2D Animator, COEX billboard “COEX FANTASIA”'],
+  ['<b>2018.03 – 2023.02</b> · 홍익대학교 영상·애니메이션 학부 졸업','<b>2018.03 – 2023.02</b> · B.A. in Animation, Hongik University']
+];
+function setLang(l){
+  LANG = l; const i = l === 'en' ? 1 : 0;
+  for(const sel in T) $$(sel).forEach(el => el.innerHTML = T[sel][i]);
+  $$('.back').forEach(b => b.textContent = BACK[i]);
+  $$('.hint').forEach(h => h.textContent = HINT[i]);
+  $$('.chip').forEach(c => {
+    const t = c.textContent.trim();
+    if (i === 1 && CHIP_EN[t]) c.textContent = CHIP_EN[t];
+    if (i === 0 && CHIP_KO[t]) c.textContent = CHIP_KO[t];
+  });
+  $$('#room-about .tl li').forEach((li, k) => { if (TL[k]) li.innerHTML = TL[k][i]; });
+  $$('[data-ko]').forEach(el => el.innerHTML = el.dataset[l === 'en' ? 'en' : 'ko']);
+  $('#langBtn').textContent = l === 'en' ? '한국어' : 'English';
+  document.documentElement.lang = l;
+}
+$('#langBtn').addEventListener('click', () => { sndPop(); setLang(LANG === 'ko' ? 'en' : 'ko'); refreshStory(); });
+
+/* ================= STORY MODE ================= */
+const STATIONS = [
+  {room:'sneak',  x:1350, img:'assets/girl_front.png', hc:'#5a4a42', hr:'#2f2521', name:['① 애니메이션 극장','① Animation Theater'],
+    d:['여기가 내 첫 애니메이션이야.\n소년의 심장 소리, 들려?',"This is my first animation.\nCan you hear the boy's heartbeat?"], stamp:'🧡'},
+  {room:'peko',   x:2550, img:'assets/peko_front.png', hc:'#cfe9fb', hr:'#3aa0e8', name:['② 피코 세계공원','② PeKO World Park'],
+    d:['안녕! 나는 피코야.\n영주랑 전 세계 27개국을 여행했어!',"Hi! I'm PeKO.\nYoung Ju and I visited 27 countries!"], stamp:'🐻'},
+  {room:'fun',    x:3750, img:'assets/cd_disc.png', cls:'spin', hc:'#f6f6f6', hr:'#252525', name:['③ 흑백 자취방','③ B&W House Party'],
+    d:['JUST FUN!\n자취방 파티에 온 걸 환영해!',"JUST FUN!\nWelcome to the house party!"], stamp:'💿'},
+  {room:'petty',  x:4950, img:'assets/petty_group.png', hc:'#fce0ea', hr:'#f4a8c1', name:['④ 시부야 핑크 카페','④ Shibuya Pink Café'],
+    d:['いらっしゃいませ〜\n걱정은 우리가 먹어줄게!',"Irasshaimase~\nWe'll eat your worries!"], stamp:'🍮'},
+  {room:'king',   x:6150, img:'assets/king_lie.png', hc:'#d9efec', hr:'#8fccc4', name:['⑤ 킹율네 집','⑤ KINGYUL\'s House'],
+    d:['…길다.\n아무튼 반갑다멍!',"...So long.\nAnyway, woof!"], stamp:'🐕'},
+  {room:'product',x:7350, img:'assets/product1.jpg', cls:'rnd', hc:'#fdf0d8', hr:'#e8b86a', name:['⑥ 굿즈 상점','⑥ Goods Shop'],
+    d:['네 일상에 스며들\n굿즈 친구들이야!',"Goods ready to melt\ninto your daily life!"], stamp:'🎁'},
+  {room:'about',  x:8100, hc:'#ffd9c4', hr:'#f88d70', name:['영주네 집','Young Ju\'s Home'],
+    d:['여기까지가 지금의 나야.\n다음 이야기는 너와 만들고 싶어!',"That's my story so far.\nLet's write the next one together!"], stamp:'🏠'}
+];
+const GO = ['▶ 구경하기 (Enter)','▶ Take a look (Enter)'];
+const WORLD_W = 8600;
+const sworld = $('#sworld');
+
+/* build stations & decor */
+STATIONS.forEach(s => {
+  const st = document.createElement('div'); st.className = 'sst'; st.style.left = s.x + 'px';
+  const bub = document.createElement('div'); bub.className = 'sbub2';
+  bub.innerHTML = '<span class="tx"></span><span class="go"></span>';
+  const house = document.createElement('div'); house.className = 'house';
+  house.style.setProperty('--hc', s.hc); house.style.setProperty('--hr', s.hr);
+  house.innerHTML = '<div class="roof"></div><div class="hbody"><div class="hwin"></div><div class="hdoorway"><div class="hdoor"></div></div></div>';
+  const sign = document.createElement('div'); sign.className = 'sign';
+  st.appendChild(bub); st.appendChild(house); st.appendChild(sign);
+  if (s.img){
+    const chr = document.createElement('img');
+    chr.className = 'chr' + (s.cls ? ' ' + s.cls : ''); chr.src = s.img;
+    st.appendChild(chr);
+  }
+  st.addEventListener('click', () => { if (st.classList.contains('near')) interact(); });
+  sworld.appendChild(st);
+  s.el = st; s.bubTx = bub.querySelector('.tx'); s.bubGo = bub.querySelector('.go'); s.signEl = sign;
+});
+[600,1950,3200,4400,5650,6850,7800].forEach((x,i) => {
+  const d = document.createElement('div'); d.className = i % 2 ? 'bush' : 'tree';
+  d.style.left = x + 'px'; d.style.bottom = '15vh'; d.style.position = 'absolute';
+  sworld.appendChild(d);
+});
+function refreshStory(){
+  const i = LANG === 'en' ? 1 : 0;
+  STATIONS.forEach(s => {
+    s.bubTx.textContent = s.d[i]; s.bubGo.textContent = GO[i]; s.signEl.textContent = s.name[i];
+    if (s.yrEl) s.yrEl.innerHTML = YEARS[s.yrIdx][i];
+  });
+  $('#actBtn').textContent = LANG === 'en' ? 'Take a look' : '구경하기';
+}
+refreshStory();
+
+/* career timeline (year + affiliation) */
+const YEARS = [
+  ['<b>2022–23</b><br>홍익대 재학','<b>2022–23</b><br>Hongik Univ.'],
+  ['<b>2024</b><br>KOICA 인턴','<b>2024</b><br>KOICA Intern'],
+  ["<b>'25.04</b><br>개인 작업","<b>'25.04</b><br>Personal"],
+  ["<b>'25.07~</b><br>이너부스","<b>'25.07~</b><br>INNERBUS"],
+  null, null,
+  ['<b>Now</b><br>이너부스','<b>Now</b><br>INNERBUS']
+];
+const X0 = 300, X1 = 8100;
+const tfrac = x => (x - X0) / (X1 - X0) * 100;
+let autoT = null;
+const tk = $('#tline .tk');
+STATIONS.forEach((s, i) => {
+  const d = document.createElement('div'); d.className = 'tdot';
+  d.style.left = tfrac(s.x) + '%';
+  d.title = s.name[0];
+  d.addEventListener('click', () => { sndPop(); autoT = s.x; });
+  tk.appendChild(d); s.dotEl = d;
+  if (YEARS[i]){
+    const y = document.createElement('div'); y.className = 'tyr';
+    y.style.left = tfrac(s.x) + '%'; y.innerHTML = YEARS[i][0];
+    tk.appendChild(y); s.yrEl = y; s.yrIdx = i;
+  }
+});
+
+/* stamps */
+let got = new Set();
+try { got = new Set(JSON.parse(localStorage.getItem('yj_stamps') || '[]')); } catch(e){}
+const stampEls = {};
+STATIONS.forEach(s => {
+  const sp = document.createElement('span'); sp.textContent = s.stamp;
+  if (got.has(s.room)){ sp.classList.add('got'); if (s.dotEl) s.dotEl.classList.add('got'); }
+  $('#stamps').appendChild(sp); stampEls[s.room] = sp;
+});
+function award(room){
+  if (got.has(room)) return;
+  got.add(room);
+  try { localStorage.setItem('yj_stamps', JSON.stringify([...got])); } catch(e){}
+  stampEls[room].classList.add('got');
+  const st = STATIONS.find(s => s.room === room);
+  if (st && st.dotEl) st.dotEl.classList.add('got');
+  sndYay(); burst(innerWidth - 130, 105, ['✨','⭐','💮'], 5);
+}
+let pendingStamp = null;
+function storyReturn(){ if (pendingStamp){ award(pendingStamp); pendingStamp = null; } }
+
+/* mode switch */
+let MODE = 'intro', paraded = false;
+function setMode(m){
+  MODE = m;
+  $('#hub').style.display = m === 'free' ? '' : 'none';
+  $('#story').classList.toggle('on', m === 'story');
+  ['#stamps','#shint','#btnL','#btnR','#tline'].forEach(s => $(s).classList.toggle('on', m === 'story'));
+  if (m !== 'story') $('#actBtn').classList.remove('on');
+}
+
+/* movement */
+let px = 300, keyL = false, keyR = false, lastT = 0, nearSt = null, lastStep = 0;
+addEventListener('keydown', e => {
+  if (MODE !== 'story' || currentRoom) return;
+  if (e.key === 'ArrowRight' || e.key === 'd') { keyR = true; autoT = null; e.preventDefault(); }
+  if (e.key === 'ArrowLeft'  || e.key === 'a') { keyL = true; autoT = null; e.preventDefault(); }
+  if (e.key === 'Enter' || e.key === ' ' || e.key === 'e'){ e.preventDefault(); interact(); }
+});
+addEventListener('keyup', e => {
+  if (e.key === 'ArrowRight' || e.key === 'd') keyR = false;
+  if (e.key === 'ArrowLeft'  || e.key === 'a') keyL = false;
+});
+[['#btnR','keyR'],['#btnL','keyL']].forEach(([sel, k]) => {
+  const b = $(sel);
+  b.addEventListener('pointerdown', e => { e.preventDefault(); ac(); k === 'keyR' ? keyR = true : keyL = true; });
+  ['pointerup','pointerleave','pointercancel'].forEach(ev => b.addEventListener(ev, () => { k === 'keyR' ? keyR = false : keyL = false; }));
+});
+function sloop(t){
+  requestAnimationFrame(sloop);
+  if (MODE !== 'story' || currentRoom){ lastT = t; return; }
+  const dt = Math.min(40, t - lastT) / 1000; lastT = t;
+  let dir = (keyR ? 1 : 0) - (keyL ? 1 : 0);
+  if (!dir && autoT != null){
+    dir = Math.sign(autoT - px);
+    if (Math.abs(autoT - px) < 12){ dir = 0; autoT = null; }
+  }
+  if (dir){
+    px = Math.max(180, Math.min(WORLD_W - 180, px + dir * (autoT != null ? 560 : 430) * dt));
+    if (t - lastStep > 240){ tone(lastStep % 2 ? 300 : 240, .04, 'square', .045); lastStep = t; }
+  }
+  $('#player').classList.toggle('walk', !!dir);
+  const f = Math.max(0, Math.min(100, tfrac(px)));
+  $('#tline .tfill').style.width = f + '%';
+  $('#tline .tmark').style.left = f + '%';
+  STATIONS.forEach(s => s.dotEl.classList.toggle('here', Math.abs(px - s.x) < 150));
+  const cam = Math.max(0, Math.min(WORLD_W - innerWidth, px - innerWidth * .38));
+  sworld.style.transform = `translateX(${-cam}px)`;
+  $('#player').style.left = px + 'px';
+  nearSt = null;
+  STATIONS.forEach(s => {
+    const near = Math.abs(px - s.x) < 150;
+    if (near && !s.el.classList.contains('near')) tone(740, .07, 'sine', .06);
+    s.el.classList.toggle('near', near);
+    if (near) nearSt = s;
+  });
+  $('#actBtn').classList.toggle('on', !!nearSt);
+}
+requestAnimationFrame(sloop);
+
+/* interact & ending */
+function interact(){
+  if (!nearSt || MODE !== 'story' || currentRoom) return;
+  sndPop();
+  if (nearSt.room === 'about' && got.size >= 6 && !paraded){
+    paraded = true; parade(); confetti(innerWidth / 2, innerHeight / 2);
+    const target = nearSt;
+    setTimeout(() => { pendingStamp = target.room; openRoom('about', innerWidth / 2, innerHeight / 2); }, 2800);
+  } else {
+    pendingStamp = nearSt.room;
+    openRoom(nearSt.room, innerWidth / 2, innerHeight * .4);
+  }
+}
+$('#actBtn').addEventListener('click', interact);
+function parade(){
+  sndYay();
+  ['doll','petty_group','king_walk','peko_front','girl_front','boy_front','cd_disc','peko_heart'].forEach((n, i) => {
+    const im = document.createElement('img');
+    im.src = 'assets/' + n + '.png'; im.className = 'parader';
+    im.style.animationDelay = (i * .4) + 's';
+    im.style.height = (11 + Math.random() * 6) + 'vh';
+    document.body.appendChild(im); setTimeout(() => im.remove(), 11000);
+  });
+}
 </script>
 </body>
 </html>
