@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Young Ju Ahn — Character IP Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --coral:#f88d70; --coral2:#fcb497; --peach:#ffd9c4;
+  --pink:#fbd7e2; --pinkdeep:#f4a8c1;
+  --mint:#cde9e6; --mintdeep:#8fccc4;
+  --pgreen:#c8e8b8; --pblue:#3aa0e8;
+  --ink:#3a3230; --cream:#fdf3e2;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{
+  font-family:'Gowun Dodum','Jua',sans-serif;color:var(--ink);
+  background:linear-gradient(160deg,#fa8f6e 0%,#fbaa84 45%,#ffd0ae 100%);
+  cursor:none;
+}
+img{-webkit-user-drag:none;user-select:none}
+h1,h2,h3,.jua{font-family:'Jua',sans-serif;font-weight:400}
+
+/* ---------- custom cursor ---------- */
+#cursor{position:fixed;z-index:9999;pointer-events:none;left:0;top:0;
+  width:34px;height:34px;transform:translate(-6px,-4px);transition:transform .15s ease;}
+#cursor.hot{transform:translate(-6px,-4px) scale(1.45) rotate(-14deg)}
+#cursor svg{width:100%;height:100%;filter:drop-shadow(1px 2px 2px rgba(0,0,0,.25))}
+.sparkle{position:fixed;z-index:9998;pointer-events:none;font-size:14px;animation:spk .7s ease-out forwards}
+@keyframes spk{0%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-34px) scale(.4) rotate(40deg)}}
+@media (hover:none){ body{cursor:auto} #cursor{display:none} }
+
+/* ---------- hub world : village map ---------- */
+#hub{position:fixed;inset:0;overflow:hidden}
+.isle{position:absolute;left:-14%;right:-14%;bottom:-8vh;height:82vh;
+  background:
+    radial-gradient(circle at 22% 30%, rgba(255,255,255,.14) 0 2.2px, transparent 2.6px) 0 0/64px 52px,
+    radial-gradient(circle at 74% 68%, rgba(80,140,60,.12) 0 2.2px, transparent 2.6px) 18px 26px/58px 46px,
+    linear-gradient(180deg,#b9dd85 0%,#a6d173 55%,#98c765 100%);
+  border-radius:46% 54% 0 0/22vh 26vh 0 0;
+  box-shadow:0 -8px 0 rgba(255,255,255,.35), 0 -16px 0 rgba(122,178,90,.45)}
+.path{position:absolute;background:none;border-top:7px dotted rgba(255,246,214,.85);border-radius:50%;pointer-events:none}
+.pond{position:absolute;background:radial-gradient(ellipse at 40% 35%,#bfe9f5,#7fc6e8 70%);
+  border:6px solid rgba(255,255,255,.65);border-radius:50%;box-shadow:inset 0 6px 14px rgba(40,120,170,.25)}
+.pond::after{content:'';position:absolute;left:22%;top:26%;width:26%;height:18%;border-radius:50%;background:rgba(255,255,255,.7);filter:blur(1px)}
+.tree{position:absolute;width:9vmin;height:11vmin;pointer-events:none}
+.tree::before{content:'';position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:14%;height:42%;background:#a97c50;border-radius:4px}
+.tree::after{content:'';position:absolute;left:50%;top:0;transform:translateX(-50%);width:100%;height:72%;
+  background:radial-gradient(circle at 35% 30%,#8fc86a,#5da23f 75%);border-radius:48% 52% 46% 54%;box-shadow:inset 0 -8px 0 rgba(60,110,40,.25)}
+.bush{position:absolute;width:7vmin;height:4.6vmin;background:radial-gradient(circle at 35% 30%,#93cb6d,#68a94a);
+  border-radius:50% 50% 44% 46%;pointer-events:none;box-shadow:inset 0 -6px 0 rgba(60,110,40,.22)}
+.bush::after{content:'✿ ✿';position:absolute;left:14%;top:26%;font-size:1.4vmin;color:#ffd9e6;letter-spacing:.6vmin}
+.cloud{position:absolute;background:rgba(255,255,255,.55);border-radius:60px;filter:blur(2px);animation:drift linear infinite}
+@keyframes drift{from{transform:translateX(-18vw)}to{transform:translateX(118vw)}}
+.sun{position:absolute;top:5vh;left:50%;width:30vmin;height:30vmin;transform:translateX(-50%);
+  background:radial-gradient(circle,rgba(255,244,214,.85),rgba(255,244,214,0) 70%);border-radius:50%}
+.plaza{position:absolute;left:50%;bottom:-2.6vh;transform:translateX(-50%);width:140%;height:5vh;z-index:-1;
+  background:radial-gradient(ellipse,rgba(255,246,210,.75),rgba(255,246,210,0) 72%);border-radius:50%;pointer-events:none}
+
+#hubTitle{position:absolute;top:7.5vh;left:50%;transform:translateX(-50%);text-align:center;z-index:30;pointer-events:auto}
+#hubTitle h1{font-size:clamp(34px,6vw,64px);color:#fff;letter-spacing:1px;text-shadow:0 3px 0 rgba(214,90,60,.35)}
+#hubTitle p{color:#fff8f2;font-size:clamp(13px,1.6vw,17px);margin-top:8px;opacity:.95}
+#hubTitle .blink{display:inline-block;animation:blink 1.6s ease infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+
+.obj{position:absolute;z-index:20}
+.spr{position:relative;display:inline-block;height:100%;transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+.obj:hover .spr{transform:scale(1.09) rotate(-3deg)}
+.obj img.main{display:block;height:100%;width:auto;filter:drop-shadow(0 8px 14px rgba(160,60,30,.22))}
+.tag{position:absolute;left:50%;bottom:-34px;transform:translateX(-50%);white-space:nowrap;
+  font-family:'Jua';font-size:14px;background:#fff;color:var(--ink);padding:5px 14px;border-radius:999px;
+  box-shadow:0 3px 0 rgba(0,0,0,.12);opacity:0;transition:.25s;pointer-events:none}
+.obj:hover .tag{opacity:1;bottom:-40px}
+.bub{position:absolute;left:60%;top:-46px;background:#fff;border:2.5px solid var(--ink);border-radius:16px;
+  padding:6px 12px;font-family:'Jua';font-size:15px;white-space:nowrap;opacity:0;transform:scale(.5);
+  transition:.22s cubic-bezier(.34,1.56,.64,1);pointer-events:none;z-index:5}
+.bub::after{content:'';position:absolute;left:16px;bottom:-9px;width:12px;height:12px;background:#fff;
+  border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(45deg) skew(8deg,8deg)}
+.obj:hover .bub{opacity:1;transform:scale(1)}
+
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes sway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes wag{0%,100%{transform:rotate(0)}30%{transform:rotate(1.6deg) translateX(2px)}60%{transform:rotate(-1.2deg)}}
+@keyframes peek{0%,100%{transform:translateY(14%)}50%{transform:translateY(4%)}}
+
+/* individual objects — village spots (spread apart, no overlap) */
+#oPetty{top:14vh;left:5vw;height:19vh}
+#oPetty .sign{height:12vh;display:block;border-radius:14px;box-shadow:0 8px 18px rgba(180,80,110,.3);animation:sway 4s ease-in-out infinite;transform-origin:top center}
+#oPetty .grp{position:absolute;left:12%;top:9vh;height:11.5vh;animation:peek 3.4s ease-in-out infinite}
+#oCd{top:13vh;right:6vw;height:16vh}
+#oCd .main{animation:spin 9s linear infinite}
+#oProd{top:46vh;left:7vw;width:11vh;height:11vh}
+#oProd .ring{width:11vh;height:11vh;border-radius:50%;overflow:hidden;border:5px solid #fff;
+  box-shadow:0 6px 14px rgba(160,60,30,.28);animation:bob 3.8s ease-in-out infinite}
+#oProd .ring img{width:100%;height:100%;object-fit:cover}
+#oKing{top:44vh;right:8vw;height:14vh}
+#oKing .main{animation:wag 2.6s ease-in-out infinite;transform-origin:60% 80%}
+#oPeko{bottom:9vh;left:17vw;height:21vh}
+#oPeko .main{animation:bob 2.8s ease-in-out infinite}
+#oSneak{bottom:7vh;left:45vw;height:19vh}
+#oSneak .duo{display:flex;align-items:flex-end;gap:6px;height:100%}
+#oSneak img{height:88%;filter:drop-shadow(0 8px 12px rgba(120,40,10,.3))}
+#oSneak img.b{height:96%}
+#oDoll{bottom:8vh;right:9vw;height:22vh}
+#oDoll .main{animation:bob 3.4s ease-in-out infinite}
+
+.fall{position:fixed;top:-16vh;z-index:60;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(130vh) rotate(360deg)}}
+
+/* ---------- warp transition ---------- */
+#warp{position:fixed;z-index:500;width:10px;height:10px;border-radius:50%;pointer-events:none;
+  transform:translate(-50%,-50%) scale(0);opacity:0}
+#warp.go{transition:transform .6s cubic-bezier(.7,0,.3,1),opacity .3s;transform:translate(-50%,-50%) scale(1);opacity:1}
+#warp.out{transition:opacity .5s;opacity:0}
+
+/* ---------- rooms ---------- */
+.room{position:fixed;inset:0;z-index:400;overflow-y:auto;overflow-x:hidden;display:none;
+  padding:0 0 8vh;scrollbar-width:thin}
+.room.active{display:block;animation:roomin .5s ease}
+@keyframes roomin{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+.rhead{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:14px;padding:18px 26px;backdrop-filter:blur(6px)}
+.back{font-family:'Jua';font-size:15px;border:none;background:#fff;color:var(--ink);border-radius:999px;
+  padding:9px 18px;cursor:none;box-shadow:0 3px 0 rgba(0,0,0,.15);transition:.2s}
+.back:hover{transform:translateY(-2px)}
+.rbody{max-width:1060px;margin:0 auto;padding:2vh 26px 0}
+.rbody h2{font-size:clamp(30px,4.6vw,50px);line-height:1.15}
+.rbody .sub{font-family:'Jua';font-size:15px;opacity:.75;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.chip{font-family:'Jua';font-size:13px;background:rgba(255,255,255,.85);border-radius:999px;padding:6px 13px;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.desc{max-width:640px;line-height:1.85;font-size:15.5px;margin-top:6px}
+.gal{display:flex;gap:16px;overflow-x:auto;padding:26px 4px 18px;scroll-snap-type:x mandatory}
+.gal img{height:38vh;min-height:230px;border-radius:16px;scroll-snap-align:start;cursor:none;
+  box-shadow:0 10px 24px rgba(0,0,0,.18);transition:transform .25s}
+.gal img:hover{transform:translateY(-6px) rotate(-.6deg)}
+.hint{font-family:'Jua';font-size:13px;opacity:.6}
+.mascot{position:fixed;z-index:41;bottom:2vh;right:3vw;height:22vh;cursor:none;
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.mascot:hover{transform:scale(1.07) rotate(-3deg)}
+
+/* room themes */
+#room-petty{background:
+  repeating-linear-gradient(45deg,rgba(255,255,255,.35) 0 26px,rgba(255,255,255,0) 26px 52px),
+  repeating-linear-gradient(-45deg,rgba(255,255,255,.35) 0 26px,rgba(255,255,255,0) 26px 52px),#fbd7e2}
+#room-petty .rhead{background:rgba(251,215,226,.75)}
+#room-king{background:radial-gradient(circle at 20% 10%,#e6f6f3,#cde9e6 60%)}
+#room-king .rhead{background:rgba(205,233,230,.75)}
+#room-product{background:radial-gradient(circle at 80% 0%,#fff8ea,#fdf0d8 70%)}
+#room-product .rhead{background:rgba(253,240,216,.75)}
+#room-peko{background:linear-gradient(180deg,#bfe3f7 0%,#d8efc9 55%,#c8e8b8 100%)}
+#room-peko .rhead{background:rgba(216,239,201,.7)}
+#room-sneak{background:radial-gradient(circle at 50% 20%,#2a201c,#15100d 70%);color:#ffd9c4}
+#room-sneak .rhead{background:rgba(21,16,13,.7)}
+#room-sneak .chip{background:rgba(255,217,196,.14);color:#ffd9c4}
+#room-sneak .desc{color:#f4cdb8}
+#room-fun{background:
+  radial-gradient(circle,#111 1.6px,transparent 1.7px) 0 0/22px 22px,#f4f4f4;color:#111}
+#room-fun .rhead{background:rgba(244,244,244,.8)}
+#room-fun h2{letter-spacing:-1px}
+#room-about{background:linear-gradient(160deg,#fa8f6e,#fcae87 55%,#ffd0ae);color:#fff}
+#room-about .rhead{background:rgba(250,143,110,.6)}
+
+/* about layout */
+.aboutwrap{display:flex;gap:5vw;align-items:flex-start;flex-wrap:wrap;margin-top:2vh}
+.aboutwrap .doll{height:44vh;min-height:280px;animation:bob 3.5s ease-in-out infinite;cursor:none}
+.acol{flex:1;min-width:290px}
+.acol h3{font-size:22px;margin:22px 0 10px;text-shadow:0 2px 0 rgba(200,80,50,.3)}
+.tl{list-style:none}
+.tl li{position:relative;padding:0 0 14px 22px;line-height:1.5;font-size:14.5px}
+.tl li::before{content:'';position:absolute;left:4px;top:7px;width:8px;height:8px;border-radius:50%;background:#fff}
+.tl li::after{content:'';position:absolute;left:7.5px;top:17px;bottom:0;width:1.5px;background:rgba(255,255,255,.5)}
+.tl li:last-child::after{display:none}
+.tl b{font-family:'Jua';font-weight:400}
+.contact a{display:inline-block;font-family:'Jua';color:var(--ink);background:#fff;border-radius:999px;
+  padding:8px 16px;margin:4px 6px 4px 0;text-decoration:none;font-size:14px;box-shadow:0 3px 0 rgba(0,0,0,.15);transition:.2s;cursor:none}
+.contact a:hover{transform:translateY(-3px) rotate(-2deg)}
+.heart{position:fixed;z-index:600;pointer-events:none;font-size:22px;animation:heartup 1s ease-out forwards}
+@keyframes heartup{0%{opacity:1;transform:translateY(0) scale(.6)}100%{opacity:0;transform:translateY(-90px) scale(1.3) rotate(20deg)}}
+
+/* confetti */
+.conf{position:fixed;z-index:600;width:10px;height:14px;pointer-events:none;top:0;left:0}
+
+/* lightbox */
+#lb{position:fixed;inset:0;z-index:800;background:rgba(20,12,8,.86);display:none;align-items:center;justify-content:center}
+#lb.on{display:flex}
+#lb img{max-width:92vw;max-height:90vh;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+
+/* intro cover (portfolio p.1) */
+#intro{position:fixed;inset:0;z-index:900;overflow:hidden;
+  background:radial-gradient(circle at 88% 42%,rgba(255,224,180,.75),rgba(255,224,180,0) 42%),
+             linear-gradient(118deg,#f87e63 0%,#fa8f70 45%,#fcaf8e 100%);
+  transition:opacity .7s,visibility .7s}
+#intro .cvname{position:absolute;top:8vh;left:6vw;font-family:'Poppins',sans-serif;font-weight:700;
+  color:#fff;font-size:clamp(44px,9.5vw,124px);line-height:1.08;letter-spacing:-.01em}
+#intro .cvname small{display:block;font-family:'Poppins';font-weight:600;font-size:clamp(14px,1.6vw,20px);
+  letter-spacing:.34em;text-transform:uppercase;opacity:.9;margin-bottom:1.4vh}
+#intro .cvport{position:absolute;bottom:6vh;right:6vw;font-family:'Poppins',sans-serif;font-weight:700;
+  color:#fff;font-size:clamp(40px,8.5vw,110px);letter-spacing:-.01em}
+#intro .cvdoll{position:absolute;left:50%;top:50%;translate:-50% -50%;height:60vh;
+  animation:bob 3s ease-in-out infinite;filter:drop-shadow(0 14px 30px rgba(150,50,20,.28))}
+#intro .cvhint{position:absolute;left:50%;bottom:3.5vh;transform:translateX(-50%);
+  font-family:'Jua';color:#fff;font-size:15px;opacity:.85;animation:blink 1.8s ease infinite}
+#intro.hide{opacity:0;visibility:hidden}
+@media (max-width:760px){ #intro .cvdoll{height:44vh} }
+
+/* walk-out */
+#walker{position:fixed;z-index:950;pointer-events:none}
+#walker img{display:block;height:100%;width:auto;filter:drop-shadow(0 8px 14px rgba(160,60,30,.25))}
+#walker .fmbub{position:absolute;left:50%;top:-54px;transform:translateX(-50%);white-space:nowrap;
+  background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:7px 14px;
+  font-family:'Jua';font-size:16px;color:var(--ink)}
+#walker .fmbub::after{content:'';position:absolute;left:24px;bottom:-9px;width:12px;height:12px;background:#fff;
+  border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(45deg) skew(8deg,8deg)}
+
+@media (max-width:760px){
+  #oPetty{top:13vh;left:4vw;height:13vh}
+  #oPetty .sign{height:8vh}#oPetty .grp{top:6vh;height:8vh}
+  #oCd{top:13vh;right:5vw;height:10vh}
+  #oProd{top:33vh;left:6vw;width:9vh;height:9vh}
+  #oProd .ring{width:9vh;height:9vh}
+  #oKing{top:34vh;right:5vw;height:9vh;bottom:auto}
+  #oPeko{top:52vh;left:7vw;height:13vh;bottom:auto}
+  #oSneak{top:52vh;right:7vw;left:auto;height:12vh;bottom:auto}
+  #oDoll{bottom:5vh;left:50%;right:auto;transform:translateX(-50%);height:15vh}
+  .tree,.bush,.pond,.path{display:none}
+  .isle{height:70vh}
+  .tag{opacity:1;bottom:-30px;font-size:12px}
+  .gal img{height:30vh}
+  .mascot{height:15vh}
+}
+</style>
+</head>
+<body>
+
+<!-- intro cover -->
+<div id="intro">
+  <div class="cvname"><small>Designer</small>Young Ju<br>Ahn</div>
+  <img class="cvdoll" src="assets/doll.png" alt="Young Ju Ahn">
+  <div class="cvport">Portfolio</div>
+  <div class="cvhint">▼ 클릭해서 입장하기</div>
+</div>
+
+<!-- custom cursor -->
+<div id="cursor">
+  <svg viewBox="0 0 40 40"><g transform="rotate(30 20 20)">
+    <rect x="17" y="4" width="7" height="22" rx="1.4" fill="#ffb03a" stroke="#3a3230" stroke-width="1.6"/>
+    <rect x="17" y="4" width="7" height="5" rx="1.4" fill="#f76d6d" stroke="#3a3230" stroke-width="1.6"/>
+    <path d="M17 26 L20.5 34 L24 26 Z" fill="#ffe1b8" stroke="#3a3230" stroke-width="1.6"/>
+    <path d="M19.4 30.5 L20.5 34 L21.6 30.5 Z" fill="#3a3230"/>
+  </g></svg>
+</div>
+
+<!-- hub -->
+<div id="hub">
+  <div class="sun p" data-depth="4"></div>
+  <div class="cloud p" data-depth="8" style="top:16vh;left:-10vw;width:150px;height:44px;animation-duration:52s"></div>
+  <div class="cloud p" data-depth="10" style="top:26vh;left:-14vw;width:100px;height:32px;animation-duration:74s;animation-delay:-30s"></div>
+  <div class="cloud p" data-depth="6" style="top:6vh;left:-8vw;width:120px;height:36px;animation-duration:64s;animation-delay:-14s"></div>
+  <div class="isle p" data-depth="12"></div>
+  <div class="pond p" data-depth="14" style="left:44vw;bottom:31vh;width:15vw;height:9vh"></div>
+  <div class="path p" data-depth="14" style="left:12vw;bottom:14vh;width:30vw;height:16vh;transform:rotate(-8deg)"></div>
+  <div class="path p" data-depth="14" style="right:16vw;bottom:16vh;width:26vw;height:14vh;transform:rotate(10deg)"></div>
+  <div class="tree p" data-depth="16" style="left:33vw;bottom:38vh"></div>
+  <div class="tree p" data-depth="16" style="right:33vw;bottom:34vh;scale:.8"></div>
+  <div class="tree p" data-depth="16" style="left:2vw;bottom:24vh;scale:.7"></div>
+  <div class="bush p" data-depth="15" style="left:26vw;bottom:32vh"></div>
+  <div class="bush p" data-depth="15" style="right:3vw;bottom:34vh"></div>
+  <div class="bush p" data-depth="15" style="right:28vw;bottom:8vh;scale:.85"></div>
+  <div class="bush p" data-depth="15" style="left:38vw;bottom:5vh;scale:.7"></div>
+
+  <div id="hubTitle">
+    <h1 id="siteTitle">Young Ju Ahn</h1>
+    <p>캐릭터 IP 디자이너 안영주의 포트폴리오 월드<br><span class="blink">▼ 친구들을 클릭해서 각 세계로 들어가 보세요!</span></p>
+  </div>
+
+  <div class="obj p" data-depth="26" id="oPetty" data-room="petty">
+    <div class="spr">
+      <img class="grp" src="assets/petty_group.png" alt="">
+      <img class="sign main" src="assets/petty_sign.png" alt="Petty Dust Cafe">
+      <span class="bub">いらっしゃいませ〜!</span>
+      <span class="tag">우주먼지 시부야 팝업</span>
+    </div>
+  </div>
+
+  <div class="obj p" data-depth="30" id="oKing" data-room="king">
+    <div class="spr">
+      <i class="plaza"></i>
+      <img class="main" src="assets/king_lie.png" alt="킹율">
+      <span class="bub">길…길다!</span>
+      <span class="tag">킹율 캐릭터 브랜딩</span>
+    </div>
+  </div>
+
+  <div class="obj p" data-depth="24" id="oPeko" data-room="peko">
+    <div class="spr">
+      <i class="plaza"></i>
+      <img class="main" src="assets/peko_front.png" alt="피코">
+      <span class="bub">안녕! 나는 피코야 ✿</span>
+      <span class="tag">PeKO · KOICA IP 브랜딩</span>
+    </div>
+  </div>
+
+  <div class="obj p" data-depth="18" id="oCd" data-room="fun">
+    <div class="spr">
+      <img class="main" src="assets/cd_disc.png" alt="JUST FUN!">
+      <span class="bub">JUST FUN!</span>
+      <span class="tag">Balming Tiger 앨범 리디자인</span>
+    </div>
+  </div>
+
+  <div class="obj p" data-depth="28" id="oSneak" data-room="sneak">
+    <div class="spr">
+      <i class="plaza"></i>
+      <div class="duo">
+        <img src="assets/girl_front.png" alt="">
+        <img class="b" src="assets/boy_front.png" alt="">
+      </div>
+      <span class="bub">두근두근…</span>
+      <span class="tag">Sneakin' Into Your Heart · MV</span>
+    </div>
+  </div>
+
+  <div class="obj p" data-depth="22" id="oDoll" data-room="about">
+    <div class="spr">
+      <i class="plaza"></i>
+      <img class="main" src="assets/doll.png" alt="안영주">
+      <span class="bub">안녕하세요, 안영주입니다!</span>
+      <span class="tag">About &amp; Contact</span>
+    </div>
+  </div>
+
+  <div class="obj p" data-depth="20" id="oProd" data-room="product">
+    <div class="spr">
+      <div class="ring"><img src="assets/product1.jpg" alt=""></div>
+      <span class="bub">굿즈 구경할래?</span>
+      <span class="tag">Product Archive</span>
+    </div>
+  </div>
+</div>
+
+<div id="warp"></div>
+
+<!-- rooms -->
+<div class="room" id="room-petty">
+  <div class="rhead"><button class="back">← 월드로 돌아가기</button></div>
+  <div class="rbody">
+    <h2>Petty Dust Cafe <span style="font-size:.55em">in Shibuya</span></h2>
+    <div class="sub">우주먼지 일본 시부야 팝업</div>
+    <div class="chips"><span class="chip">이너부스</span><span class="chip">비주얼 리드</span><span class="chip">Adobe Illustrator</span></div>
+    <p class="desc">우주먼지는 <b>걱정을 먹어주는 세계관</b>을 가진 13만 팔로워의 캐릭터 IP예요. 일본 Z세대 사이에서 인기 있는 메이드 콘셉트를 우주먼지 IP에 맞게 재해석해 시부야 팝업의 비주얼 방향성을 리드했어요. 메인 키비주얼과 공간 비주얼 기획, 봉제류를 포함한 MD 상품 개발, 제품 촬영 디렉팅, SNS 콘텐츠 제작까지 팝업 전반의 경험을 설계했답니다.</p>
+    <div class="gal">
+      <img src="assets/petty1.jpg" alt=""><img src="assets/petty2.jpg" alt=""><img src="assets/petty3.jpg" alt="">
+      <img src="assets/petty4.jpg" alt=""><img src="assets/petty5.jpg" alt="">
+    </div>
+    <div class="hint">이미지를 클릭하면 크게 볼 수 있어요 · 옆으로 스크롤!</div>
+  </div>
+  <img class="mascot" id="pettyMascot" src="assets/petty_group.png" alt="">
+</div>
+
+<div class="room" id="room-king">
+  <div class="rhead"><button class="back">← 월드로 돌아가기</button></div>
+  <div class="rbody">
+    <h2>킹율 캐릭터 브랜딩</h2>
+    <div class="sub">KINGYUL Character IP Branding</div>
+    <div class="chips"><span class="chip">이너부스</span><span class="chip">2025.07 – 2025.09</span><span class="chip">기여도 100%</span><span class="chip">Ai · Ps · Procreate</span></div>
+    <p class="desc">40만 강아지 유튜버 <b>킹율</b>의 콘텐츠 정체성을 반영한 캐릭터를 개발하고, 일관된 활용을 위한 스타일 가이드북을 제작했어요. 캐릭터를 활용한 굿즈를 기획·디자인하며 IP 확장 기반을 마련했답니다. <span class="jua">(저를 클릭해 보세요… 길어져요!)</span></p>
+    <div class="gal">
+      <img src="assets/king1.jpg" alt=""><img src="assets/king2.jpg" alt=""><img src="assets/king3.jpg" alt="">
+      <img src="assets/king4.jpg" alt=""><img src="assets/king5.jpg" alt="">
+    </div>
+    <div class="hint">이미지를 클릭하면 크게 볼 수 있어요</div>
+  </div>
+  <img class="mascot" id="kingMascot" src="assets/king_long.png" alt="" style="height:12vh;transition:transform .35s cubic-bezier(.34,1.56,.64,1);transform-origin:left bottom">
+</div>
+
+<div class="room" id="room-product">
+  <div class="rhead"><button class="back">← 월드로 돌아가기</button></div>
+  <div class="rbody">
+    <h2>Product Archive</h2>
+    <div class="sub">이너부스 제품 아카이브</div>
+    <div class="chips"><span class="chip">이너부스</span><span class="chip">제품 디자인</span></div>
+    <p class="desc">캐릭터 IP를 일상의 물건으로 옮기는 작업들이에요. 컵, 오마모리, 스티커, 여권지갑, 북마크까지 — 캐릭터가 생활 속에서 오래 사랑받을 수 있는 굿즈를 기획하고 디자인했어요.</p>
+    <div class="gal">
+      <img src="assets/product1.jpg" alt=""><img src="assets/product2.jpg" alt=""><img src="assets/product3.jpg" alt="">
+      <img src="assets/product4.jpg" alt=""><img src="assets/product5.jpg" alt="">
+    </div>
+    <div class="hint">이미지를 클릭하면 크게 볼 수 있어요</div>
+  </div>
+</div>
+
+<div class="room" id="room-peko">
+  <div class="rhead"><button class="back">← 월드로 돌아가기</button></div>
+  <div class="rbody">
+    <h2>PeKO — KOICA 캐릭터 IP 브랜딩</h2>
+    <div class="sub">한국국제협력단 마스코트 '피코'</div>
+    <div class="chips"><span class="chip">한국국제협력단</span><span class="chip">2024.09 – 2025.02</span><span class="chip">기여도 100%</span><span class="chip">Ai · Ps · Procreate</span></div>
+    <p class="desc">한국국제협력단의 마스코트 <b>피코</b>가 공공기관의 기존 이미지를 탈피해 다양한 매체에서 활용될 수 있도록 브랜딩을 진행했어요. 캐릭터에 스토리를 부여하고 희로애락이 담긴 표정과 그래픽 콘텐츠를 기획했죠. 피코는 지금 <b>전 세계 27개국</b>에서 활약하며 브랜드 인지도 향상에 기여하고 있어요. <span class="jua">(피코를 클릭하면 축하해 줘요!)</span></p>
+    <div class="gal">
+      <img src="assets/peko1.jpg" alt=""><img src="assets/peko2.jpg" alt=""><img src="assets/peko3.jpg" alt="">
+      <img src="assets/peko4.jpg" alt=""><img src="assets/peko5.jpg" alt=""><img src="assets/peko6.jpg" alt="">
+      <img src="assets/peko7.jpg" alt=""><img src="assets/peko8.jpg" alt="">
+    </div>
+    <div class="hint">이미지를 클릭하면 크게 볼 수 있어요</div>
+  </div>
+  <img class="mascot" id="pekoMascot" src="assets/peko_yay.png" alt="">
+</div>
+
+<div class="room" id="room-sneak">
+  <div class="rhead"><button class="back">← 월드로 돌아가기</button></div>
+  <div class="rbody">
+    <h2 style="color:#ffb27d">Sneakin' Into Your Heart</h2>
+    <div class="sub" style="color:#ffd9c4">애니메이션 MV · SBS 애니갤러리 방영</div>
+    <div class="chips"><span class="chip">개인 작업</span><span class="chip">2022.04 – 2023.01</span><span class="chip">기여도 100%</span><span class="chip">Ai · Ps · AE · Pr</span></div>
+    <p class="desc">인디 뮤지션 임금비의 노래를 바탕으로 만든 뮤직비디오 애니메이션이에요. 2023년 4월 <b>SBS &lt;애니갤러리&gt;</b>에 방영되었어요. 감성적인 소녀와 '사랑'이라는 기계심장을 가진 소년 — 소년의 마음은 컴퓨터 회로를 활용해 이로지컬하게 설계했고, 무채색이던 소년의 세계가 소녀를 만나 색을 찾아가요.</p>
+    <div class="gal">
+      <img src="assets/sneak1.jpg" alt=""><img src="assets/sneak2.jpg" alt=""><img src="assets/sneak3.jpg" alt=""><img src="assets/sneak4.jpg" alt="">
+    </div>
+    <div class="hint">이미지를 클릭하면 크게 볼 수 있어요</div>
+  </div>
+  <img class="mascot" id="sneakMascot" src="assets/girl_side.png" alt="">
+</div>
+
+<div class="room" id="room-fun">
+  <div class="rhead"><button class="back">← 월드로 돌아가기</button></div>
+  <div class="rbody">
+    <h2>JUST FUN!</h2>
+    <div class="sub">Balming Tiger 앨범 리디자인</div>
+    <div class="chips"><span class="chip">개인 작업</span><span class="chip">2025.04</span><span class="chip">기여도 100%</span><span class="chip">Ai · Ps</span></div>
+    <p class="desc">Balming Tiger의 앨범 <b>'JUST FUN!'</b>을 리디자인했어요. 세 친구가 친구의 자취방에 들어닥쳐 함께 신나게 노는 컨셉 — 손그림 드로잉과 흑백의 그래픽으로 자유분방한 에너지를 담았어요.</p>
+    <div class="gal">
+      <img src="assets/fun1.jpg" alt=""><img src="assets/fun2.jpg" alt=""><img src="assets/fun3.jpg" alt="">
+      <img src="assets/fun4.jpg" alt=""><img src="assets/fun5.jpg" alt="">
+    </div>
+    <div class="hint">이미지를 클릭하면 크게 볼 수 있어요</div>
+  </div>
+  <img class="mascot" id="funMascot" src="assets/cd_disc.png" alt="" style="animation:spin 7s linear infinite">
+</div>
+
+<div class="room" id="room-about">
+  <div class="rhead"><button class="back">← 월드로 돌아가기</button></div>
+  <div class="rbody">
+    <h2>안영주 <span style="font-size:.5em;opacity:.9">Ahn Young Ju</span></h2>
+    <div class="sub" style="color:#fff2e8">캐릭터 IP 디자이너 · 1999.09.03</div>
+    <div class="aboutwrap">
+      <img class="doll" id="aboutDoll" src="assets/doll.png" alt="안영주 인형">
+      <div class="acol">
+        <p class="desc" style="color:#fff">캐릭터에 스토리와 온도를 불어넣는 디자이너예요. 캐릭터 IP 브랜딩부터 팝업 기획, 굿즈 개발, 애니메이션까지 — 캐릭터가 사람들의 일상에 스며드는 모든 순간을 만듭니다. <span class="jua">(인형을 클릭하면 하트가 나와요 ♥)</span></p>
+        <h3>Experience</h3>
+        <ul class="tl">
+          <li><b>2025.07 – 현재</b> · 이너부스 캐릭터 IP 디자이너</li>
+          <li><b>2024.09 – 2025.02</b> · 한국국제협력단 홍보실 콘텐츠 디자인 인턴</li>
+          <li><b>2023.04</b> · 개인 졸업작품 SBS 〈애니갤러리〉 상영</li>
+          <li><b>2021.11</b> · COEX 옥외광고 'COEX FANTASIA' 2D 애니메이터</li>
+          <li><b>2018.03 – 2023.02</b> · 홍익대학교 영상·애니메이션 학부 졸업</li>
+        </ul>
+        <h3>Skill</h3>
+        <div class="chips"><span class="chip">Photoshop</span><span class="chip">Illustrator</span><span class="chip">InDesign</span><span class="chip">Premiere Pro</span><span class="chip">Figma</span><span class="chip">Procreate</span></div>
+        <h3>Contact</h3>
+        <div class="contact">
+          <a href="mailto:mg579@naver.com">✉ mg579@naver.com</a>
+          <a href="https://instagram.com/0dew" target="_blank">◎ @0dew</a>
+          <a href="tel:010-9878-0903">☎ 010-9878-0903</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- lightbox -->
+<div id="lb"><img src="" alt=""></div>
+
+<script>
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+
+/* ---------- sound (WebAudio, synthesized) ---------- */
+let AC = null;
+function ac(){ if(!AC) AC = new (window.AudioContext||window.webkitAudioContext)(); return AC; }
+function tone(freq, dur=0.09, type='sine', vol=0.16, when=0){
+  const a = ac(), o = a.createOscillator(), g = a.createGain();
+  o.type = type; o.frequency.value = freq;
+  g.gain.setValueAtTime(vol, a.currentTime+when);
+  g.gain.exponentialRampToValueAtTime(0.001, a.currentTime+when+dur);
+  o.connect(g); g.connect(a.destination);
+  o.start(a.currentTime+when); o.stop(a.currentTime+when+dur+0.02);
+}
+const sndPop   = () => { tone(520,.08,'sine',.18); tone(780,.1,'sine',.12,.05); };
+const sndBark  = () => { tone(300,.07,'square',.10); tone(210,.09,'square',.10,.08); };
+const sndYay   = () => { [523,659,784,1047].forEach((f,i)=>tone(f,.12,'triangle',.13,i*.07)); };
+const sndHeart = () => { tone(880,.1,'sine',.12); tone(1175,.14,'sine',.1,.08); };
+
+/* ---------- custom cursor ---------- */
+const cur = $('#cursor');
+let mx = innerWidth/2, my = innerHeight/2, cx = mx, cy = my;
+addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+(function loop(){ cx += (mx-cx)*0.35; cy += (my-cy)*0.35;
+  cur.style.left = cx+'px'; cur.style.top = cy+'px'; requestAnimationFrame(loop); })();
+addEventListener('mouseover', e => {
+  cur.classList.toggle('hot', !!e.target.closest('.obj,button,a,.gal img,.mascot,#aboutDoll,#siteTitle'));
+});
+addEventListener('click', e => {
+  for(let i=0;i<3;i++){
+    const s = document.createElement('div'); s.className='sparkle'; s.textContent=['✦','✧','⋆'][i];
+    s.style.left = (e.clientX+(Math.random()*30-15))+'px'; s.style.top = (e.clientY+(Math.random()*16-8))+'px';
+    document.body.appendChild(s); setTimeout(()=>s.remove(), 750);
+  }
+});
+
+/* ---------- intro ---------- */
+$('#intro').addEventListener('click', () => { ac(); sndYay(); $('#intro').classList.add('hide'); });
+
+/* ---------- parallax ---------- */
+const layers = $$('.p');
+addEventListener('mousemove', e => {
+  if(matchMedia('(hover:none)').matches) return;
+  const dx = (e.clientX/innerWidth - .5), dy = (e.clientY/innerHeight - .5);
+  layers.forEach(el => {
+    const d = +el.dataset.depth || 0;
+    el.style.translate = `${-dx*d}px ${-dy*d*0.6}px`;
+  });
+});
+
+/* ---------- warp room transition ---------- */
+const roomColors = { petty:'#fbd7e2', king:'#cde9e6', product:'#fdf0d8', peko:'#d8efc9', sneak:'#17110e', fun:'#f4f4f4', about:'#fa8f6e' };
+let currentRoom = null;
+function openRoom(name, x, y){
+  const w = $('#warp');
+  const r = Math.hypot(Math.max(x,innerWidth-x), Math.max(y,innerHeight-y)) * 2.2;
+  w.style.background = roomColors[name];
+  w.style.left = x+'px'; w.style.top = y+'px';
+  w.style.width = w.style.height = r+'px';
+  w.classList.remove('out'); void w.offsetWidth;
+  w.classList.add('go');
+  setTimeout(() => {
+    $('#room-'+name).classList.add('active');
+    $('#room-'+name).scrollTop = 0;
+    currentRoom = name;
+    w.classList.add('out');
+    setTimeout(()=>{ w.classList.remove('go','out'); }, 550);
+  }, 580);
+}
+/* ---------- click → character walks out "Follow me!" ---------- */
+const walkCfg = {
+  petty:  { img:'assets/petty_group.png', mode:'waddle' },
+  king:   { img:'assets/king_walk.png',   mode:'waddle', flip:true },
+  peko:   { img:'assets/peko_side.png',   mode:'waddle', flip:true },
+  sneak:  { img:'assets/girl_side.png',   mode:'waddle', flip:true },
+  about:  { img:'assets/doll.png',        mode:'waddle' },
+  fun:    { img:'assets/cd_disc.png',     mode:'roll' },
+  product:{ img:'assets/product1.jpg',    mode:'roll', round:true }
+};
+let walking = false;
+$$('.obj').forEach(o => {
+  o.addEventListener('click', () => {
+    if (walking) return; walking = true;
+    sndPop();
+    const room = o.dataset.room, cfg = walkCfg[room];
+    const rect = o.getBoundingClientRect();
+    o.style.visibility = 'hidden';
+
+    const w = document.createElement('div');
+    w.id = 'walker';
+    const h = Math.max(rect.height, 90);
+    w.style.left = rect.left + 'px';
+    w.style.top = (rect.bottom - h) + 'px';
+    w.style.height = h + 'px';
+    const im = document.createElement('img');
+    im.src = cfg.img;
+    if (cfg.round){ im.style.width = im.style.height = h+'px'; im.style.objectFit = 'cover';
+      im.style.borderRadius = '50%'; im.style.border = '5px solid #fff'; }
+    if (cfg.flip) im.style.scale = '-1 1';
+    const bub = document.createElement('div');
+    bub.className = 'fmbub'; bub.textContent = 'Follow me!';
+    w.appendChild(im); w.appendChild(bub);
+    document.body.appendChild(w);
+
+    /* gait */
+    if (cfg.mode === 'roll'){
+      im.animate([{rotate:'0deg'},{rotate:'360deg'}], {duration:650, iterations:Infinity, easing:'linear'});
+    } else {
+      im.animate([
+        { rotate:'-7deg', translate:'0 0' },
+        { rotate:'0deg',  translate:'0 -10px' },
+        { rotate:'7deg',  translate:'0 0' },
+        { rotate:'0deg',  translate:'0 -10px' },
+        { rotate:'-7deg', translate:'0 0' }
+      ], {duration:460, iterations:Infinity, easing:'linear'});
+      im.style.transformOrigin = '50% 90%';
+    }
+    /* footsteps */
+    let stepHi = false;
+    const steps = setInterval(() => { tone(stepHi ? 300 : 240, .045, 'square', .05); stepHi = !stepHi; }, 230);
+
+    /* travel */
+    const dist = innerWidth - rect.left + 240;
+    const dur = Math.max(900, Math.min(2100, dist * 1.5));
+    w.animate([{ transform:'translateX(0)' }, { transform:`translateX(${dist}px)` }],
+      { duration:dur, easing: cfg.mode==='roll' ? 'ease-in' : 'linear', fill:'forwards' }
+    ).onfinish = () => {
+      clearInterval(steps);
+      w.remove();
+      openRoom(room, innerWidth - 40, rect.bottom - h/2);
+      setTimeout(() => { o.style.visibility = ''; walking = false; }, 1300);
+    };
+  });
+});
+$$('.back').forEach(b => b.addEventListener('click', () => {
+  sndPop();
+  $$('.room').forEach(r => r.classList.remove('active'));
+  currentRoom = null;
+}));
+addEventListener('keydown', e => {
+  if(e.key === 'Escape'){
+    if($('#lb').classList.contains('on')) $('#lb').classList.remove('on');
+    else if(currentRoom){ $$('.room').forEach(r=>r.classList.remove('active')); currentRoom=null; }
+  }
+});
+
+/* ---------- lightbox ---------- */
+$$('.gal img').forEach(im => im.addEventListener('click', () => {
+  sndPop(); $('#lb img').src = im.src; $('#lb').classList.add('on');
+}));
+$('#lb').addEventListener('click', () => $('#lb').classList.remove('on'));
+
+/* ---------- easter egg: kingyul stretches ---------- */
+let kingLen = 1;
+$('#kingMascot').addEventListener('click', e => {
+  e.stopPropagation(); sndBark();
+  kingLen = kingLen >= 2.6 ? 1 : kingLen + 0.35;
+  const m = $('#kingMascot');
+  m.style.transform = `scaleX(${kingLen})`;
+  bubbleAt(e.clientX, e.clientY - 60, kingLen <= 1 ? '적당히 길다!' : '길' + '━'.repeat(Math.round(kingLen*2)) + '다!!');
+});
+
+/* ---------- easter egg: peko confetti + emotion cycle ---------- */
+const pekoFaces = ['peko_yay','peko_heart','peko_party','peko_cook','peko_glass','peko_sit','peko_clover','peko_chick'];
+let pekoIdx = 0;
+$('#pekoMascot').addEventListener('click', e => {
+  e.stopPropagation(); sndYay();
+  pekoIdx = (pekoIdx+1) % pekoFaces.length;
+  $('#pekoMascot').src = 'assets/' + pekoFaces[pekoIdx] + '.png';
+  confetti(e.clientX, e.clientY);
+});
+function confetti(x, y){
+  const colors = ['#f88d70','#f4a8c1','#8fccc4','#3aa0e8','#ffd44f','#b9e28c'];
+  for(let i=0;i<26;i++){
+    const c = document.createElement('div'); c.className = 'conf';
+    c.style.background = colors[i%colors.length];
+    c.style.borderRadius = i%3 ? '2px' : '50%';
+    document.body.appendChild(c);
+    const ang = Math.random()*Math.PI*2, v = 60+Math.random()*180;
+    c.animate([
+      { transform:`translate(${x}px,${y}px) rotate(0)`, opacity:1 },
+      { transform:`translate(${x+Math.cos(ang)*v}px,${y+Math.sin(ang)*v-120+Math.random()*240}px) rotate(${Math.random()*720}deg)`, opacity:0 }
+    ], { duration:900+Math.random()*500, easing:'cubic-bezier(.17,.67,.4,1)' }).onfinish = () => c.remove();
+  }
+}
+
+/* ---------- easter egg: doll hearts ---------- */
+$('#aboutDoll').addEventListener('click', e => {
+  sndHeart();
+  for(let i=0;i<6;i++){
+    const h = document.createElement('div'); h.className = 'heart';
+    h.textContent = ['♥','💕','♡'][i%3];
+    h.style.left = (e.clientX + (Math.random()*80-40)) + 'px';
+    h.style.top  = (e.clientY + (Math.random()*20-10)) + 'px';
+    h.style.animationDelay = (i*0.06)+'s';
+    document.body.appendChild(h); setTimeout(()=>h.remove(), 1400);
+  }
+});
+
+/* ---------- easter egg: title rain ---------- */
+let titleClicks = 0;
+const rainSprites = ['peko_heart','king_berry','peko_chick','girl_front','boy_front','peko_clover','cd_disc','king_stand'];
+$('#siteTitle').addEventListener('click', () => {
+  sndPop();
+  if(++titleClicks % 5 === 0){
+    sndYay();
+    for(let i=0;i<22;i++){
+      const f = document.createElement('img');
+      f.src = 'assets/' + rainSprites[i%rainSprites.length] + '.png';
+      f.className = 'fall';
+      f.style.left = Math.random()*96 + 'vw';
+      f.style.height = (6+Math.random()*8) + 'vh';
+      f.style.animationDuration = (2.2+Math.random()*2.5) + 's';
+      f.style.animationDelay = (Math.random()*0.9) + 's';
+      document.body.appendChild(f); setTimeout(()=>f.remove(), 6200);
+    }
+  }
+});
+
+/* ---------- generic speech bubble ---------- */
+function bubbleAt(x, y, text){
+  const b = document.createElement('div');
+  b.className = 'bub'; b.textContent = text;
+  b.style.cssText += `position:fixed;left:${x}px;top:${y}px;opacity:1;transform:scale(1);z-index:700;`;
+  document.body.appendChild(b); setTimeout(()=>{ b.style.opacity = 0; setTimeout(()=>b.remove(), 300); }, 900);
+}
+
+/* ---------- hub mascots hover sounds ---------- */
+$('#oKing').addEventListener('mouseenter', sndBark);
+$('#oPeko').addEventListener('mouseenter', () => tone(660,.08,'sine',.08));
+</script>
+</body>
+</html>
